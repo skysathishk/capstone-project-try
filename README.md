@@ -18,7 +18,6 @@ capstone-project/
     │   ├── services/         # MCP services for inventory & orders
     │   ├── tools/            # Order and product tools
     │   └── main.py          # Entry point
-    ├── evals/               # Evaluation configurations
     ├── Dockerfile           # Docker setup
     └── requirements.txt     # Python dependencies
 ```

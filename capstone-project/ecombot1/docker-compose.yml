@@ -1,1 +1,15 @@
-services: {}
+version: "3.8"
+
+services:
+  ecombot1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecombot1
+    env_file:
+      - .env
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?Set OPENROUTER_API_KEY in .env}
+    stdin_open: true
+    tty: true
+    command: python -m src.main
