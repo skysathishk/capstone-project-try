@@ -1,0 +1,23 @@
+[
+	{
+		"product_id": "PROD-100",
+		"name": "Galaxy A55",
+		"category": "phone",
+		"price_inr": 38999,
+		"description": "5G phone with AMOLED display and 5000mAh battery"
+	},
+	{
+		"product_id": "PROD-101",
+		"name": "Redmi Note 13",
+		"category": "phone",
+		"price_inr": 17999,
+		"description": "Value phone with 120Hz display and fast charging"
+	},
+	{
+		"product_id": "PROD-102",
+		"name": "StreamBox X2",
+		"category": "tv_decoder",
+		"price_inr": 4999,
+		"description": "4K streaming decoder with dual-band Wi-Fi"
+	}
+]

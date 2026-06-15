@@ -1,0 +1,17 @@
+[
+	{
+		"id": "faq-returns-01",
+		"question": "What is your return policy?",
+		"answer": "Returns are accepted within 7 days for eligible items in original condition."
+	},
+	{
+		"id": "faq-warranty-01",
+		"question": "What is the warranty period on TVs?",
+		"answer": "Most TVs include a 1-year manufacturer warranty unless otherwise specified."
+	},
+	{
+		"id": "faq-shipping-01",
+		"question": "How long does shipping take?",
+		"answer": "Standard shipping usually takes 3 to 5 business days depending on location."
+	}
+]
