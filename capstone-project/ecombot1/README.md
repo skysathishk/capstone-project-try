@@ -4,45 +4,55 @@ Capstone scaffold aligned with the recommended production structure.
 
 ## Current Status
 
-- ✅ Basic support agent
-- ✅ Tools + session memory helpers
-- ✅ Retrieval-backed knowledge helper
+- ✅ Basic support agent with tools & session memory
+- ✅ Retrieval-backed knowledge helper (RAG)
 - ✅ Routing utilities for fast/deep model paths
 - ✅ FastMCP-style order and inventory wrappers
 
-## Quick start
+## Quick Start
 
-1. Create and activate a virtual environment.
-2. Install dependencies:
+1. Install Python 3.14.5 (if not already installed):
+   ```bash
+   brew install python@3.14    # macOS via Homebrew
+   # Or download from https://www.python.org/downloads/release/python-3145/
+   ```
 
-   `pip install -r requirements.txt`
+2. Create a virtual environment with Python 3.14.5:
+   ```bash
+   python3.14 -m venv venv
+   source venv/bin/activate    # On Windows: venv\Scripts\activate
+   ```
 
-3. Configure environment:
+3. Verify Python version:
+   ```bash
+   python --version  # Should output Python 3.14.5
+   ```
 
-   `cp .env.example .env`
+4. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-   Then set `OPENROUTER_API_KEY` in `.env`.
+5. Configure environment:
+   ```bash
+   cp .env.example .env
+   # Set OPENROUTER_API_KEY in .env
+   ```
 
-4. Run integrated local REPL:
+6. Run the agent:
+   ```bash
+   python -m src.main
+   ```
 
-   `python -m src.main`
-
-5. Run tests:
-
-   `pytest -q`
+> **Note:** `venv/` is git-ignored. Re-run steps 2–4 after cloning.
 
 ## ADK Web
 
-Use this from project root:
+Start ADK and open ecombot1:
 
-`python -m google.adk.cli web --port 8001 .`
-
-If ADK opens on the default landing/README view, open this URL directly:
-
-http://127.0.0.1:8001/dev-ui/?app=ecombot1
-
-Or run the helper script to start ADK and open ecombot1 directly:
-
-./scripts/run_adk_web.sh
+```bash
+python -m google.adk.cli web --port 8001 .
+# Then visit: http://127.0.0.1:8001/dev-ui/?app=ecombot1
+```
 
 Type `q` to exit.
