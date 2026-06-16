@@ -9,8 +9,7 @@ This project implements an intelligent support agent (`ecombot1`) for e-commerce
 ## Project Structure
 
 ```
-capstone-project/
-└── ecombot1/
+ecombot1/
     ├── src/
     │   ├── agents/           # AI agent implementations
     │   ├── config/           # Configuration and routing logic
