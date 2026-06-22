@@ -10,6 +10,11 @@ OPENROUTER_FALLBACK_MODEL = os.getenv(
 
 MCP_SIMULATE_FAILURE = os.getenv("MCP_SIMULATE_FAILURE", "none")
 
+# LangSmith Configuration
+LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY", "")
+LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT", "ecombot1")
+LANGSMITH_ENABLED = bool(LANGSMITH_API_KEY)
+
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 PRODUCTS_JSON = os.path.join(BASE_DIR, "rag", "data", "products.json")
 FAQ_JSON = os.path.join(BASE_DIR, "rag", "data", "faq.json")

@@ -36,11 +36,11 @@ async def main() -> None:
         print("\n[ERROR] OPENROUTER_API_KEY is not set. Add it to .env\n")
         return
 
-    print("\n+===============================================================+")
-    print("| eComBot v5 — Integrated Support Agent                       |")
+    print("+===============================================================+")
+    print("| eComBot v10 — Production-Ready Multi-Agent System            |")
     print("+===============================================================+\n")
 
-    runner, user_id, session_id = await make_runner(support_agent)
+    runner, user_id, session_id, cost_tracker = await make_runner(support_agent)
 
     while True:
         try:
@@ -63,6 +63,18 @@ async def main() -> None:
         reply = await _ask(runner, user_id, session_id, prompt)
         print(f"\n[eComBot]\n{_wrap(reply or '[no text returned]')}\n")
 
+    # Print session summary
+    summary = cost_tracker.get_summary()
+    print("\n+===============================================================+")
+    print("| Session Summary                                              |")
+    print("+===============================================================+")
+    print(f"Session ID:      {summary['session_id']}")
+    print(f"Duration:        {summary['duration_seconds']:.2f}s")
+    print(f"Total Calls:     {summary['num_calls']}")
+    print(f"Input Tokens:    {summary['total_input_tokens']}")
+    print(f"Output Tokens:   {summary['total_output_tokens']}")
+    print(f"Total Cost:      ${summary['total_cost_usd']:.4f}")
+    print("+===============================================================+")
     print("Goodbye.")
 
 

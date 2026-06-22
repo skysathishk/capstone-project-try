@@ -3,7 +3,12 @@ import uuid
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 
+from src.config.observability import CostTracker, configure_langsmith
+
 APP_NAME = "ecombot1"
+
+# Configure LangSmith on startup
+configure_langsmith()
 
 
 async def make_runner(agent):
@@ -18,4 +23,8 @@ async def make_runner(agent):
         user_id=user_id,
         session_id=session_id,
     )
-    return runner, user_id, session_id
+    
+    # Initialize cost tracking for this session
+    cost_tracker = CostTracker(session_id)
+    
+    return runner, user_id, session_id, cost_tracker

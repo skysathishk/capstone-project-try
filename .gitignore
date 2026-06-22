@@ -32,6 +32,9 @@ dist/
 # ADK session state directories
 .adk/
 
+# Chainlit
+.chainlit/
+
 # Local ChromaDB vector stores (RAG knowledge base)
 chroma_db/
 
